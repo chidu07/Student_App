@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom"; 
+import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import "./LoginForm.css";
 
 const Login = () => {
@@ -11,6 +11,7 @@ const Login = () => {
 
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate(); // Initialize navigate hook
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -83,8 +84,9 @@ const Login = () => {
             rememberMe: false,
           });
 
-          // Redirect to dashboard or home page
-          // window.location.href = "/dashboard";
+          // Redirect to admin page
+          navigate("/admin"); // This will navigate to admin page
+
         } else {
           const errorData = await response.json();
           alert(errorData.message || "Invalid email or password");
@@ -178,7 +180,7 @@ const Login = () => {
             {isLoading ? "Signing In..." : "Sign In"}
           </button>
 
-          {/* Registration Link - Fixed */}
+          {/* Registration Link */}
           <p className="register-link">
             Don't have an account? <Link to="/register">Create account</Link>
           </p>
